@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کارآگاه فضای مجازی</title>
+<style>
+body{font-family:Tahoma;background:#f1f5ff;text-align:center;padding:15px;color:#30334d}
+main{max-width:600px;margin:auto}
+.card{background:white;padding:22px;border-radius:18px;margin-top:20px;box-shadow:0 3px 12px #ccd3e8}
+h1{color:#5145a8}
+button{font-family:Tahoma;font-size:16px;border:0;border-radius:12px;padding:13px;margin:7px;cursor:pointer}
+.answer{display:block;width:100%;background:#e8eaff;color:#30334d}
+#next,#restart{background:#5145a8;color:white}
+.correct{background:#d7f5df!important}
+.wrong{background:#ffe0e0!important}
+#feedback{line-height:2;font-weight:bold}
+</style>
+</head>
+<body>
+<main>
+<h1>🕵️ کارآگاه فضای مجازی</h1>
+<p>به پرسش‌ها پاسخ بده و امتیاز بگیر!</p>
+<section class="card">
+<div id="progress"></div>
+<h3 id="question"></h3>
+<div id="answers"></div>
+<p id="feedback"></p>
+<button id="next" hidden onclick="nextQ()">سؤال بعدی</button>
+<h2 id="result"></h2>
+<button id="restart" hidden onclick="start()">شروع دوباره</button>
+</section>
+<footer>آموزگار: الهام داخته</footer>
+</main>
+<script>
+const data=[
+["اگر پیام ناشناسی همراه با یک لینک عجیب دریافت کردی چه می‌کنی؟",["فوراً روی لینک می‌زنم","آن را برای همه می‌فرستم","روی لینک نمی‌زنم و از یک بزرگ‌تر کمک می‌گیرم"],2,"لینک‌های ناشناس ممکن است خطرناک باشند."],
+["کدام مورد را نباید برای افراد ناشناس بفرستیم؟",["اطلاعات شخصی و نشانی خانه","یک مطلب علمی عمومی","نام یک کتاب"],0,"اطلاعات شخصی باید محرمانه بمانند."],
+["کدام رمز عبور امن‌تر است؟",["۱۲۳۴۵۶","نام کوچک خودم","ترکیبی از حروف، عدد و نشانه‌ها"],2,"رمز قوی حدس‌زدن را دشوار می‌کند."],
+["دوستت می‌خواهد عکس تو را منتشر کند. چه کاری درست است؟",["بدون اجازه منتشر کند","اول از من اجازه بگیرد","عکس را برای همه بفرستد"],1,"برای انتشار عکس دیگران باید اجازه بگیریم."],
+["خبر عجیبی در یک کانال می‌بینی. چه می‌کنی؟",["بدون بررسی بازنشر می‌کنم","فقط تیتر را می‌خوانم","خبر را از منابع معتبر بررسی می‌کنم"],2,"هر خبری را نباید فوراً باور یا منتشر کرد."]
+];
+let i=0,score=0,done=false;
+function start(){i=0;score=0;document.getElementById("result").textContent="";document.getElementById("restart").hidden=true;show();}
+function show(){
+done=false;
+let q=data[i];
+document.getElementById("progress").textContent="پرسش "+(i+1)+" از ۵";
+document.getElementById("question").textContent=q[0];
+document.getElementById("feedback").textContent="";
+document.getElementById("next").hidden=true;
+let area=document.getElementById("answers");area.innerHTML="";
+q[1].forEach((a,n)=>{let b=document.createElement("button");b.className="answer";b.textContent=a;b.onclick=()=>choose(n,b);area.appendChild(b);});
+}
+function choose(n,b){
+if(done)return;done=true;
+let q=data[i],buttons=document.querySelectorAll(".answer");
+buttons[q[2]].classList.add("correct");
+if(n===q[2]){score++;document.getElementById("feedback").textContent="🌟 آفرین! پاسخ درست است. "+q[3];}
+else{b.classList.add("wrong");document.getElementById("feedback").textContent="پاسخ درست مشخص شد. "+q[3];}
+document.getElementById("next").hidden=false;
+document.getElementById("next").textContent=i===4?"دیدن نتیجه":"سؤال بعدی";
+}
+function nextQ(){
+if(i<4){i++;show();}
+else{
+document.getElementById("progress").textContent="پایان بازی";
+document.getElementById("question").textContent="آفرین کارآگاه!";
+document.getElementById("answers").innerHTML="";
+document.getElementById("feedback").textContent="";
+document.getElementById("next").hidden=true;
+document.getElementById("result").textContent="امتیاز شما: "+score+" از ۵";
+document.getElementById("restart").hidden=false;
+}
+}
+start();
+</script>
+</body>
+</html>
